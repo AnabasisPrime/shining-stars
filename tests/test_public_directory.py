@@ -14,9 +14,9 @@ class PublicDirectoryContractTests(unittest.TestCase):
         block = re.search(r'<div class="journey-steps".*?</div>', HTML, re.S).group(0)
         self.assertIn('href="#site-home">Home</a>', block)
         self.assertIn('href="#members">Meet Our Members</a>', block)
-        self.assertIn('data-dialog="professions-dialog">Open Professions</button>', block)
-        self.assertIn('data-dialog="meeting-dialog">Visit a Meeting</button>', block)
-        self.assertIn('href="#contact-leadership">Contact Leadership</a>', block)
+        self.assertRegex(block, r'data-dialog="professions-dialog">[^\n]+Open Professions</button>')
+        self.assertRegex(block, r'data-dialog="meeting-dialog">[^\n]+Visit a Meeting</button>')
+        self.assertRegex(block, r'href="#contact-leadership">[^\n]+Contact Leadership</a>')
 
     def test_visitor_paths_are_native_keyboard_controls(self):
         block = re.search(r'<div class="journey-steps".*?</div>', HTML, re.S).group(0)
