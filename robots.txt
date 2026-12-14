@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anabasisprime.github.io/shining-stars/sitemap.xml
+Sitemap: https://anabasisprime.github.io/swfl-strategic-referral-alliance/sitemap.xml
